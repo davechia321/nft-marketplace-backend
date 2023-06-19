@@ -1,11 +1,7 @@
 interface SalesDataObject {
     address:String,
     tokenId:String,
-    salesData:{
-
-    },
-    bidData:{
-
-    },
+    salesData:any,
+    bidData:any,
     idEnded:Boolean
 }

@@ -11,12 +11,6 @@ const nftItemsSchema = new Schema({
     owner:{
         type: String
     },
-    metaData:{
-        name: {},
-        decription:{},
-        date:{},
-        
-    },
     isOnSale:{
         type: Boolean,
         default: false

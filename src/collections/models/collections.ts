@@ -17,7 +17,7 @@ const collectionSchema = new Schema({
     }
 })
 
-const CollectionModels = mongoose.model('collections', collectionSchema);
+const CollectionModel = mongoose.model('collections', collectionSchema);
 
 
-export default CollectionModels;
+export default CollectionModel;
