@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 import rateLimit from 'express-rate-limit'
 
 // External Modules
+import { initHandler } from "./blockchain/api";
 import { Routes } from "./Routes";
 import config from "../config.json";
 import setlog from "./utils/setlog";
@@ -59,6 +60,8 @@ app.use("/api", router);
 
 
 connectDatabase(config.DATABASE).then(() => {
+	initHandler()
+
 	app.listen(config.PORT, () => {
 		setlog(`Server listening on ${config.PORT} port`);
 	});

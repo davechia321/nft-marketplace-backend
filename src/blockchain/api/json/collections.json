@@ -1,0 +1,20 @@
+[
+    {
+        "address": "0xE77ccb961b3f5F39a6C9a6f5135407c378eD122d",
+        "name": "NFT 1",
+        "image": "https://ipfs.io/ipfs/QmeawJUyftSZrBWuaVGLN4SxsKPKvzSAPsYdhWBWqqVU5U",
+        "covermage":"https://ipfs.io/ipfs/QmeawJUyftSZrBWuaVGLN4SxsKPKvzSAPsYdhWBWqqVU5U",
+        "description": "NFT-collection-1",
+        "owner":"0xEAA7Ca20e5ec139B2EBd4D5973eC4A679eA000ED",
+        "royalty": 0
+    },
+    {
+        "address": "0x85a1B5E2614Eb45e22c33b8e4bA5083Cc39765B6",
+        "name": "NFT 2",
+        "image": "https://ipfs.io/ipfs/QmcW6m2VXTHLo9pMb7vL1tWE2GBaY4avV37CBheSGWYTe9",
+        "covermage":"https://ipfs.io/ipfs/QmcW6m2VXTHLo9pMb7vL1tWE2GBaY4avV37CBheSGWYTe9",
+        "description": "NFT-collection-2",
+        "owner":"0xEAA7Ca20e5ec139B2EBd4D5973eC4A679eA000ED",
+        "royalty": 0
+    }
+]

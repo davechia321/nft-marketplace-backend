@@ -1,6 +1,9 @@
 interface CollectionDataObject {
-    address:String,
-    metadata:any,
-    owner:String,
-    royalty:any
+  address: string;
+  name: string;
+  image: string;
+  covermage: string;
+  description: string;
+  owner: string;
+  royalty: Number;
 }

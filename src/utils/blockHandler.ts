@@ -1,24 +1,29 @@
-import colors from "colors"
-import cron from "node-cron"
+import colors from "colors";
+import cron from "node-cron";
 
 export const handleEvent = async (props: blockEventObject) => {
-  const { id, provider, contract, event, times, handler, BlockNumController } = props;
+  const { id, provider, contract, event, times, handler, BlockNumController } =
+    props;
 
   let latestblocknumber: number;
   const handletransactions = async () => {
     if (!latestblocknumber) return;
 
     try {
-      let latestBlock = Number(latestblocknumber)
+      let latestBlock = Number(latestblocknumber);
       let blockNumber = await provider.getBlockNumber();
 
       if (blockNumber > latestBlock) {
-        blockNumber = (blockNumber > latestBlock + 1000) ? (latestBlock + 1000) : blockNumber;
+        blockNumber =
+          blockNumber > latestBlock + 1000 ? latestBlock + 1000 : blockNumber;
 
         let txhistory = contract.queryFilter(
           event,
-          latestBlock + 1,
-          blockNumber
+          // latestBlock + 1,
+          27513381,
+          27514581
+
+          // blockNumber
         );
 
         await txhistory.then(async (res: any) => {
@@ -30,14 +35,14 @@ export const handleEvent = async (props: blockEventObject) => {
         latestblocknumber = blockNumber;
         await BlockNumController.update({
           filter: { index: id },
-          update: { latestBlock: blockNumber }
+          update: { latestBlock: blockNumber },
         });
       }
     } catch (err) {
       if (err.reason === "missing response") {
         console.log(colors.red("you seem offline"));
       } else {
-        //console.log("handleEvent err ", event, err.reason);
+        console.log("handleEvent err ", event, err.reason);
       }
     }
   };
@@ -46,9 +51,11 @@ export const handleEvent = async (props: blockEventObject) => {
     let blockNumber: number;
 
     try {
-      blockNumber = (await BlockNumController.findOne({
-        filter: { index: id }
-      })).latestBlock;
+      blockNumber = (
+        await BlockNumController.findOne({
+          filter: { index: id },
+        })
+      ).latestBlock;
 
       if (!blockNumber) throw new Error("not find");
     } catch (err) {
@@ -61,7 +68,7 @@ export const handleEvent = async (props: blockEventObject) => {
 
     latestblocknumber = blockNumber;
     cron.schedule(`*/${times} * * * * *`, () => {
-      // console.log(`running a transaction handle every ${times} second`);
+      //console.log(`running a transaction handle every ${times} second`);
       handletransactions();
     });
   };
