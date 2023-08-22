@@ -9,7 +9,7 @@ const CollectionsController = {
   search: async (req: Request, res: Response) => {
     try {
       console.log('search_collection');
-      const { address, owner } = req.body;
+      const { address, owner, slice } = req.body;
       var data: any = [];
       if (address && owner) {
         const collections = await platformData.CollectionDB.find({
@@ -75,7 +75,7 @@ const CollectionsController = {
 
       var image = process.env.IPFS_BASEURL_1 + logoResult.hash;
       var coverimage = process.env.IPFS_BASEURL_1 + bannerResult.hash;
-      
+
       if (collection) {
         await platformData.CollectionDB.update({
           filter: { address: address },

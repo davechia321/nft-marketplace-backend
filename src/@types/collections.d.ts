@@ -1,7 +1,7 @@
 interface CollectionDataObject {
   address: string;
   name: string;
-  image: string;
+  category: string;
   covermage: string;
   description: string;
   owner: string;

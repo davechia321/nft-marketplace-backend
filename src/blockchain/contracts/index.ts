@@ -3,7 +3,7 @@ import { ethers } from "ethers";
 //import Contrats from "./contracts/5.json";
 
 import ABIs from './contracts/abis.json';
-import Addresses from './contracts/addresses.json'
+import Addresses from './contracts/addresses.json';
 
 const RPCS = {
   1: "http://13.59.118.124/eth",
@@ -45,7 +45,7 @@ export const marketplaceContract = new ethers.Contract(
   providers[supportChainId]
 );
 
-export const makeNFTContract = (address:string)=>{
+export const makeNFTContract = (address: string) => {
   return new ethers.Contract(
     address,
     ABIs.NFT,

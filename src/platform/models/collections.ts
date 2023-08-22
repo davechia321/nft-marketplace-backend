@@ -8,7 +8,7 @@ const collectionSchema = new Schema({
   name: {
     type: String,
   },
-  image: {
+  category: {
     type: String,
   },
   covermage: {
